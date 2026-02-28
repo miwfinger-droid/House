@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>บ้านแสนสุข - มิว เท็น เมียร์ พี่เตย</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Mitr:wght@300;500&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Mitr', sans-serif; background-color: #fdf2f8; }
+        .tab-content { display: none; }
+        .tab-content.active { display: block; animation: popIn 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
+        @keyframes popIn { from { opacity: 0; transform: scale(0.9); } to { opacity: 1; transform: scale(1); } }
+        .bubble-btn { transition: all 0.2s; border-bottom: 5px solid rgba(0,0,0,0.1); border-radius: 20px; }
+        .bubble-btn:active { transform: translateY(3px); border-bottom-width: 2px; }
+        .card-pink { border-radius: 30px; border: 3px solid #fbcfe8; background: white; shadow: 0 10px 15px -3px rgba(0,0,0,0.1); }
+    </style>
+</head>
+<body class="pb-28">
+
+    <header class="bg-pink-400 p-8 rounded-b-[50px] shadow-lg text-center text-white">
+        <h1 class="text-3xl font-bold">💖 บ้านของเรา</h1>
+        <p class="text-pink-100 text-sm mt-1">พื้นที่รวมตัวของ มิว เท็น เมียร์ พี่เตย</p>
+    </header>
+
+    <main class="p-5">
+        
+        <section id="home" class="tab-content active space-y-5">
+            <div class="card-pink p-6">
+                <h2 class="text-xl font-bold mb-4 text-pink-600 text-center">🎡 วงล้อสุ่มผู้โชคดี</h2>
+                <div id="wheelResult" class="text-center text-3xl font-bold text-indigo-500 mb-6 bg-indigo-50 py-4 rounded-3xl border-2 border-dashed border-indigo-200">
+                    ???
+                </div>
+                <button onclick="spinWheel()" class="bubble-btn bg-pink-500 text-white w-full py-4 font-bold text-xl shadow-pink-200 shadow-lg">
+                    กดสุ่ม (ใครโดนนะ?) 🎲
+                </button>
+                <p id="history" class="text-center mt-4 text-xs text-gray-400 italic"></p>
+            </div>
+
+            <div class="card-pink p-6 bg-yellow-50 border-yellow-200">
+                <h2 class="text-lg font-bold mb-3 text-yellow-700 text-center">😊 วันนี้เป็นยังไงบ้าง?</h2>
+                <div class="flex justify-between px-2">
+                    <button onclick="setMood('สดใส ✨')" class="text-4xl hover:scale-125 transition">🥰</button>
+                    <button onclick="setMood('ง่วงนอน 😴')" class="text-4xl hover:scale-125 transition">🥱</button>
+                    <button onclick="setMood('หิวข้าว 🍗')" class="text-4xl hover:scale-125 transition">😋</button>
+                    <button onclick="setMood('เซ็งๆ ☁️')" class="text-4xl hover:scale-125 transition">😑</button>
+                </div>
+                <p id="moodDisplay" class="text-center mt-4 text-yellow-800 font-medium"></p>
+            </div>
+        </section>
+
+        <section id="quests" class="tab-content space-y-4">
+            <div class="card-pink p-6">
+                <h2 class="text-2xl font-bold text-green-600 mb-4 text-center">⚔️ เก็บแต้มความดี</h2>
+                <div class="bg-green-50 p-4 rounded-3xl mb-4 border-2 border-green-100">
+                    <p class="text-green-800 font-bold text-center">เลเวล: <span id="lv">1</span></p>
+                    <div class="w-full bg-white h-4 rounded-full mt-2 border border-green-200 overflow-hidden">
+                        <div id="expBar" class="bg-green-400 h-full transition-all duration-500" style="width: 0%"></div>
+                    </div>
+                </div>
+                <div class="space-y-3">
+                    <button onclick="addExp(25)" class="w-full flex justify-between items-center p-4 bg-gray-50 rounded-2xl border-2 border-transparent active:border-green-400">
+                        <span>🧹 กวาดบ้าน/ถูบ้าน</span>
+                        <span class="bg-green-500 text-white px-3 py-1 rounded-xl text-sm">+25</span>
+                    </button>
+                    <button onclick="addExp(20)" class="w-full flex justify-between items-center p-4 bg-gray-50 rounded-2xl border-2 border-transparent active:border-green-400">
+                        <span>🥣 ล้างจานให้ทุกคน</span>
+                        <span class="bg-green-500 text-white px-3 py-1 rounded-xl text-sm">+20</span>
+                    </button>
+                    <button onclick="addExp(50)" class="w-full flex justify-between items-center p-4 bg-gray-50 rounded-2xl border-2 border-transparent active:border-green-400">
+                        <span>🛒 ซื้อของเข้าบ้าน</span>
+                        <span class="bg-green-500 text-white px-3 py-1 rounded-xl text-sm">+50</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <section id="recipes" class="tab-content space-y-4">
+            <div class="card-pink p-6 border-orange-200">
+                <h2 class="text-2xl font-bold text-orange-500 mb-4 text-center">🍳 เมนูเด็ดประจำบ้าน</h2>
+                <div class="grid gap-3">
+                    <div class="p-4 bg-orange-50 rounded-2xl">
+                        <h3 class="font-bold text-orange-700">🐷 หมูทอดสูตรบ้านเรา</h3>
+                        <p class="text-sm text-orange-600/70">หมักกระเทียมเยอะๆ พริกไทยหนักๆ</p>
+                    </div>
+                    <div class="p-4 bg-orange-50 rounded-2xl">
+                        <h3 class="font-bold text-orange-700">🥗 ส้มตำพี่เตย (มั้ง?)</h3>
+                        <p class="text-sm text-orange-600/70">ใส่น้ำปลาร้านิดเดียว เน้นพริกเม็ดเดียว</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <nav class="fixed bottom-6 left-5 right-5 bg-white/90 backdrop-blur-md h-20 rounded-[35px] shadow-2xl border border-white flex justify-around items-center px-4">
+        <button onclick="openTab('home')" class="flex flex-col items-center text-pink-500">
+            <span class="text-2xl">🏠</span>
+            <span class="text-[10px] font-bold">หน้าแรก</span>
+        </button>
+        <button onclick="openTab('quests')" class="flex flex-col items-center text-gray-400">
+            <span class="text-2xl">⚔️</span>
+            <span class="text-[10px] font-bold">ภารกิจ</span>
+        </button>
+        <button onclick="openTab('recipes')" class="flex flex-col items-center text-gray-400">
+            <span class="text-2xl">🍳</span>
+            <span class="text-[10px] font-bold">สูตรลับ</span>
+        </button>
+    </nav>
+
+    <script>
+        const family = ["มิว", "เท็น", "เมียร์", "พี่เตย"];
+
+        function openTab(id) {
+            document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+            document.getElementById(id).classList.add('active');
+            
+            // เปลี่ยนสีเมนู
+            const btns = document.querySelectorAll('nav button');
+            btns.forEach(btn => btn.classList.replace('text-pink-500', 'text-gray-400'));
+            event.currentTarget.classList.replace('text-gray-400', 'text-pink-500');
+        }
+
+        function spinWheel() {
+            const resultDiv = document.getElementById('wheelResult');
+            const historyDiv = document.getElementById('history');
+            resultDiv.innerText = "🌀 หมุนๆๆๆ...";
+            
+            setTimeout(() => {
+                const winner = family[Math.floor(Math.random() * family.length)];
+                resultDiv.innerText = winner + " 🎉";
+                historyDiv.innerText = "ล่าสุด: " + winner + " โดนไปแล้ว";
+            }, 700);
+        }
+
+        function setMood(status) {
+            document.getElementById('moodDisplay').innerText = "ตอนนี้คุณ " + status;
+        }
+
+        let exp = parseInt(localStorage.getItem('family_exp')) || 0;
+        function updateExp() {
+            let level = Math.floor(exp / 100) + 1;
+            let percent = exp % 100;
+            document.getElementById('lv').innerText = level;
+            document.getElementById('expBar').style.width = percent + "%";
+            localStorage.setItem('family_exp', exp);
+        }
+
+        function addExp(v) {
+            exp += v;
+            updateExp();
+            alert("เก่งมาก! รับไป " + v + " แต้ม ✨");
+        }
+
+        // โหลดค่าเริ่มต้น
+        updateExp();
+    </script>
+</body>
+</html>
